@@ -1,0 +1,25 @@
+
+name: Free Runner Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-check:
+    name: Check GitHub Runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Verify runner
+        run: |
+          echo "RMA GitHub Actions test"
+          echo "Runner is active"
+          echo "Operating system:"
+          uname -a
+          echo "UTC time:"
+          date -u
+          
