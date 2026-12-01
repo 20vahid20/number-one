@@ -1,0 +1,38 @@
+
+name: Flutter Smoke Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  flutter-smoke-check:
+    name: Prepare Flutter and analyze a clean sample
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Set up stable Flutter SDK
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          channel: stable
+          cache: false
+
+      - name: Verify Flutter installation
+        run: |
+          flutter --version
+          dart --version
+
+      - name: Create an isolated sample app
+        run: |
+          mkdir -p "$RUNNER_TEMP/flutter-smoke"
+          cd "$RUNNER_TEMP/flutter-smoke"
+          flutter create --platforms=android,web sample_app
+
+      - name: Analyze the sample app
+        run: |
+          cd "$RUNNER_TEMP/flutter-smoke/sample_app"
+          flutter analyze
+          
